@@ -89,3 +89,32 @@ K7 收尾
 - 用這些數字估算兩件事並寫出算式：(1) 訓練 20,000 步要多久；(2) 評估 10 個任務 × 每個 20 集要多久。
 - commit course_ml/（不含 outputs、資料集、checkpoint），不要 push。
 ```
+
+## Prompt T｜T 階段：正式訓練
+
+> 使用者 2026-12-10 在機器 A 給的 prompt 原文，未修改。
+
+```text
+你在機器 A 的 WSL2 裡工作，分支 course-ml。先讀 CLAUDE.md 和 course_ml/results/2026-12-06_k_smoke.md。
+這是課程專題支線的 T 階段（正式訓練）。範圍限制和 course_ml/PROMPTS.md 開頭寫的相同，把這份 prompt 接在該檔後面。
+這一階段我要學會訓練的完整流程。每一步做完先回報，等我說繼續；標「問我」的地方要等我回答後再批改，不要先給答案。
+
+T0 匯出給組員的檔案
+- 寫 course_ml/scripts/export_state.py：從 lerobot/metaworld_mt50 讀出每一幀的 observation.environment_state（39 維）、
+  action（4 維）、episode_index、frame_index、task_id，存成一個壓縮的 npz，放 course_ml/data/。
+  不要解碼影像欄位：先查清楚怎麼跳過，並告訴我你用的方法。
+- 另存 course_ml/data/episodes.csv：每集一列（episode_index、task_id、任務名稱、幀數）。
+- 驗證幀數 204,806、集數 2,500；回報兩個檔案的大小。
+- 依 K2 的結論和 metaworld 的原始碼，向我說明 39 維各是什麼，哪幾維是目標位置。
+- 這兩個檔要進 git；確認 .gitignore 沒有擋掉它們。
+
+T1 讀懂一次訓練（不跑新的訓練，只用 K5 留下的輸出）
+- 用 K5 的 log、train_config.json 和 checkpoint，帶我走過訓練迴圈的一步：
+  取一個 batch → 前處理 → 模型算出 loss → 反向傳播 → optimizer 更新 → 學習率排程。
+  每個環節指出 LeRobot 0.7.0 裡對應的檔案與行號。
+- 解釋 log 一行裡的每個欄位：step、smpl、ep、epch、loss、grdn、lr、data_s、updt_s、step_s、mem_gb。
+- 實際取出一個 batch（batch size 2），印出每個 key 的 shape，說明 action 為什麼是 (2, 50, 4)。
+- 說明 SmolVLA 的 loss 在算什麼，給一個最短、可直接執行的例子和它的輸出。
+- 說明這次哪些參數有訓練、哪些被凍結，log 裡的 100M 與 450M 各是怎麼來的。
+- 問我 5 題，確認我看懂了；我答完你再批改。
+```

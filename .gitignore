@@ -1,0 +1,3 @@
+# 根目錄的 .gitignore 用 data/ 擋掉所有叫 data 的資料夾（放資料集用）。
+# course_ml/data/ 放的是 T0 匯出給組員的小檔（npz、episodes.csv），要進 git，所以在這裡設為例外。
+!data/
