@@ -1,6 +1,7 @@
 # R 階段佇列（課程專題支線，機器 A）：照 R3 的順序訓練＋評估 18 個設定，一次只跑一個 GPU 工作
-# 用法：tmux new-session -d -s r_queue "bash ~/vla-bringup/course_ml/scripts/r_queue.sh"
+# 用法：tmux new-session -d -s r_queue "bash ~/vla-bringup/course_ml/scripts/r_queue.sh >> ~/vla-bringup/course_ml/outputs/r/queue_console.log 2>&1"
 #   看進度：tail -f ~/vla-bringup/course_ml/outputs/r/queue.log，或看 course_ml/results/R_progress.md
+#   queue_console.log 另外留住 bash 自己的錯誤訊息（tmux 視窗在佇列結束時會關掉）
 # 續跑：重新執行同一行。有 DONE 的設定直接跳過；訓練中斷的設定整個重訓（舊的 train/ 改名保留），評估中斷的只重跑評估
 # 停止條件成立時寫 course_ml/outputs/r/STOP（內容是原因）、更新 R_progress.md 後結束；STOP 存在時不開始任何工作，處理完刪掉再重跑
 # 每個設定的檔案在 course_ml/outputs/r/<設定>/：train/、eval/（lerobot 的輸出）、{train,eval}.log、{train,eval}_cmd.txt（完整指令）、
