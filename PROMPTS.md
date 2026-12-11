@@ -118,3 +118,74 @@ T1 讀懂一次訓練（不跑新的訓練，只用 K5 留下的輸出）
 - 說明這次哪些參數有訓練、哪些被凍結，log 裡的 100M 與 450M 各是怎麼來的。
 - 問我 5 題，確認我看懂了；我答完你再批改。
 ```
+
+## Prompt R｜R 階段：正式實驗
+
+> 使用者 2026-12-11 在機器 A 給的 prompt 原文，未修改。
+
+```text
+你在機器 A 工作，分支 course-ml。先讀 CLAUDE.md、course_ml/results/2026-12-06_k_smoke.md、course_ml/PROMPTS.md。
+這是課程專題支線的 R 階段：把正式實驗跑完。把這份 prompt 接在 course_ml/PROMPTS.md 後面。
+另有一個 Claude Code 視窗在同一個資料夾負責教我，它只寫 course_ml/learn/；不要動那個資料夾。
+
+工作方式（和 K、T 階段不同）
+- 這一階段不用每步等我說繼續。照順序做完；只有遇到「停止條件」才停下來回報。
+- 我的決定都寫在下面。沒寫到、而且會影響結果能不能互相比較的事，停下來問，不要自己決定。
+- 所有訓練與評估都排進一支佇列腳本，在 tmux 裡執行，一次只跑一個 GPU 工作。
+  腳本要能續跑：已有完成標記的設定直接跳過。原因：這台可能重開機，你的對話也可能中斷。
+- 每完成一個設定：把結果寫進結果表、更新 course_ml/results/R_progress.md
+  （一行一個設定：狀態、成功率、花費時間）、commit（不 push）。
+
+已定的實驗設定
+- 任務 10 個：reach、button-press、drawer-open、door-open、bin-picking、hammer、box-close、pick-place、assembly、shelf-place
+  （都加 -v3）。先對 course_ml/data/episodes.csv 確認名稱、確認每個任務有 50 集；對不上就停。
+- 示範數 N = 10、25、50：每個任務取 episode_index 最小的前 N 集。
+  清單存成 course_ml/data/splits.csv（task、n_demos、episode_index），這份要給組員用。
+- 動作裁到 [-1, 1] 再訓練。
+- 模型：(a) SmolVLA，從 course_ml/outputs/smolvla_base_mw 微調；(b) ACT，從零訓練（旗標以 --help 為準）。
+  兩者都是「一個模型同時學 10 個任務」。
+- 訓練：batch size 16。SmolVLA 20,000 步；ACT 的步數見 R2。每 10,000 步存一次 checkpoint。
+- 評估：用最後一個 checkpoint，10 個任務 × 每個 20 集，--eval.batch_size=5、--seed=1000，每集上限 500 步。
+- 訓練 seed：1000、1001、1002。
+
+R0 準備資料
+- 做一份只含這 10 個任務、動作已裁切的本機資料集（500 集）。
+  先查 LeRobot 0.7.0 有沒有現成的資料集編輯工具；沒有就用 LeRobotDataset 的建立 API 重寫。
+- 驗證：集數 500、每任務 50；裁切後 action 的最大最小值；任務文字和模擬器給的句子逐一比對；
+  隨機抽 3 集，比對影像與狀態和原資料集相同。
+- 時間盒 3 小時。做不出來就改用原資料集加「只選這些集」的旗標、不裁切，並在 R_progress.md 第一行寫明。
+- 給組員 B 的狀態檔照同樣規則更新：多存一個裁切後的 action 欄位，原本的保留。
+
+R1 第一個設定與健康檢查
+- SmolVLA、N=50、seed 1000：先跑 200 步確認指令，再完整訓練並評估。
+- 健康檢查：4 個 easy 任務（reach、button-press、drawer-open、door-open）合計 80 集，
+  如果一集都沒成功，停下來回報，不要繼續排後面的設定。
+
+R2 ACT 的速度與步數
+- ACT、N=50 跑 2,000 步，量 steps/s 與記憶體（記錄方式同 K5）。
+- ACT 的正式步數 = 讓訓練時間約等於 SmolVLA 20,000 步的時間，取整到千位，上限 100,000。
+  把算式寫進 R_progress.md，之後所有 ACT 設定都用這個步數。
+
+R3 佇列順序
+1. seed 1000：SmolVLA N=50（R1 已完成）→ ACT N=50 → SmolVLA N=10 → SmolVLA N=25 → ACT N=10 → ACT N=25
+2. seed 1001：同樣六個
+3. seed 1002：同樣六個
+每個設定評估完，刪掉中途的 checkpoint 與 training_state，只留最後的 pretrained_model。
+
+R4 結果表
+- course_ml/results/runs.csv，一列是「模型 × N × seed × 任務」，
+  欄位：model、n_demos、train_seed、task、n_success、n_episodes、who、date、note。
+  由 eval_info.json 轉出，轉檔程式放 course_ml/scripts/。
+- 每個設定另外記：完整指令、steps/s、max_memory_reserved、訓練總時間、loss@100 與最後一步的 loss。
+
+停止條件（停下來，把現況寫進 R_progress.md，等我）
+- R1 的健康檢查沒過。
+- 訓練出現 NaN，或 loss 沒有下降。
+- I/O error、segfault，或同一個指令兩次的錯誤不一樣（CLAUDE.md §3）。
+- C 槽可用空間低於 100 GB。
+- nvidia-smi 顯示有別的程式佔用 GPU 超過 2 GB。
+- 需要改 LeRobot 套件原始碼、動系統層，或偏離上面「已定的實驗設定」。
+
+seed 1000 的六個設定跑完時，寫 course_ml/results/R_seed1000.md：
+一張「模型 × N」的平均成功率表、各任務成功率表、每個設定的時間，以及你不確定的地方。
+```

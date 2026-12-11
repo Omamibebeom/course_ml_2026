@@ -13,6 +13,9 @@ export HF_HOME=$HOME/vla-work/hf_cache
 # pip 下載的快取也放在這個計畫的資料夾，不寫進別人在用的 ~/.cache/pip
 export PIP_CACHE_DIR=$HOME/vla-work/pip_cache
 
+# torchvision 下載的預訓練權重（ACT 的 ResNet18 骨幹，R 階段）也放在這裡，不寫進 ~/.cache/torch
+export TORCH_HOME=$HOME/vla-work/torch_cache
+
 # MuJoCo 繪圖用 EGL（不需要視窗）；K2 實測這台實際由 Mesa 的 llvmpipe 在 CPU 上繪圖，比改走 d3d12 的 GPU 快
 export MUJOCO_GL=egl
 
