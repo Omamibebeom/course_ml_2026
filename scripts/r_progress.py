@@ -58,6 +58,9 @@ formula = read_text(R + "/act_steps_formula.txt")
 if formula == "":
     formula = "R2 還沒跑"
 out.append("- ACT 步數（R2）：" + formula)
+# ACT 的設定與骨幹權重的決定，寫在表頭讓組員知道
+out.append("- ACT 設定：LeRobot 0.7.0 預設（ResNet18 骨幹載入 ImageNet 預訓練權重並跟著訓練，chunk_size 100、n_action_steps 100、學習率 1e-5），"
+           "輸入只用影像與 4 維狀態。骨幹用 ImageNet 權重是 Claude 的建議，使用者 2026-12-12 同意。")
 out.append("- 各任務結果：`course_ml/results/runs.csv`；每個設定的完整指令與數字：`course_ml/results/R_configs.csv`。")
 out += ["", "| # | 設定 | 狀態 | 成功率（成功集數／集數） | 訓練 | 評估 | 合計 | 備註 |", "|---|---|---|---|---|---|---|---|"]
 
