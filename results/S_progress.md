@@ -1,6 +1,6 @@
 # S 階段進度（課程專題，機器 A，訓練佇列 S2–S4）
 
-> 由 `course_ml/train_vla/s_progress.py` 依 `course_ml/outputs/s/` 的狀態產生（2026-12-13 21:08），不要手動改。
+> 由 `course_ml/train_vla/s_progress.py` 依 `course_ml/outputs/s/` 的狀態產生（2026-12-13 22:57），不要手動改。
 > 佇列：`course_ml/train_vla/s_queue.sh`（tmux session `s_queue`；S4 由 `s4_queue.sh` 接著跑）。狀態是「訓練中／評估中」但佇列沒有在跑，代表上次被中斷；重跑佇列會從那裡接著做。
 > 時間是 `date +%s` 量的牆上時間（h:mm）。
 
@@ -13,7 +13,7 @@
 
 | # | 階段 | 設定 | 評估的 checkpoint | 狀態 | 成功率（成功集數／集數） | 訓練 | 評估 | 備註 |
 |---|---|---|---|---|---|---|---|---|
-| 1 | S2 | `smolvla_noexpert_n50_s1000` | 最後（last） | 等待 |  |  |  |  |
+| 1 | S2 | `smolvla_noexpert_n50_s1000` | 最後（last） | 完成 | 46.5 %（93／200） | 1:23 | 0:24 |  |
 | 2 | S2 | `smolvla_noexpert_n10_s1000` | 最後（last） | 等待 |  |  |  |  |
 | 3 | S2 | `smolvla_noexpert_n50_s1001` | 最後（last） | 等待 |  |  |  |  |
 | 4 | S2 | `smolvla_noexpert_n10_s1001` | 最後（last） | 等待 |  |  |  |  |
