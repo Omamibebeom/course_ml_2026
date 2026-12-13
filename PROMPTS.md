@@ -276,3 +276,13 @@ S4 X-VLA
 (2) 加長訓練有沒有改善；
 (3) X-VLA 的曲線形狀和 SmolVLA 是否相同。
 ```
+
+## S1 之後的追加指示（檢查與評估部分）｜S5：第 0 幀修正後重評
+
+> 不是完整的 prompt，是使用者 2026-12-14 在對話中的回覆。前一則訊息是 Claude Code 在 S1 報告（`results/S1_action_steps.md`）最後的提問：「要不要我另寫一個不改 LeRobot 套件的評估程式，讓第 0 幀位置正確，再用 R 的原設定重新評估 N=50 的 6 個 checkpoint？」
+
+```text
+請問目前你這個session的任務全部完成了嗎，有需要push到github上面的嗎，先更新進度再寫評估程式。
+```
+
+Claude Code 的理解：S5 = 不修改 LeRobot 套件原始碼，在自己的程式裡讓 reset 之後第 0 幀的物體與目標位置正確，再用 R 的原設定（ACT `n_action_steps=100`、SmolVLA 50）重評 R 階段 N=50 的 6 個 checkpoint。評估規則照 Prompt S（檢查與評估部分）：一次只跑一個評估、不動另一個視窗的東西、結果不寫進 `runs.csv`。push 仍然先問使用者。

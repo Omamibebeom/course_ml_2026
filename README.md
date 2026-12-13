@@ -29,6 +29,10 @@ A 的其他檔案也放在根目錄：`env_mw.sh`（載入 A 的訓練環境）�
 | `R_configs.csv` | 18 個設定各自的完整指令與訓練數字 |
 | `R_progress.md` | 佇列跑完時的進度快照 |
 | `eval_raw/` | 18 次評估的 `lerobot-eval` 原始輸出（`eval_info.json`），檔名是設定名稱，例如 `act_n25_s1002.json` 是 ACT、N=25、訓練 seed 1002 |
+| `S0_checks.md` | S0 檢查：資料集裡沒成功的 9 條示範、每個評估位置在 18 個設定中成功幾次、評估環境第 0 幀物體位置錯誤（5 個任務） |
+| `S0_per_episode.csv`、`S0_positions.csv`、`S0_stale_frame0.csv` | S0 的逐集表：每個任務 × 評估位置的成功次數；drawer-open 與 reach 的物體／目標座標；10 個任務第 0 幀的位置偏移 |
+| `S1_action_steps.md` | S1：同一批 N=50 checkpoint，評估時縮短每段執行的動作數（ACT 100 → 25、SmolVLA 50 → 10），和 R 逐任務、逐集比較 |
+| `S1_runs.csv`、`eval_raw_s1/` | S1 的結果表（欄位同 `runs.csv`，model 欄是 `act_nas25`、`smolvla_nas10`）與 6 份 `eval_info.json` 原檔。S1 依 A 的指示不寫進 `runs.csv`（模型和 R 相同，只改了評估設定） |
 | `2026-12-06_k_smoke.md` | K 階段：模擬器、資料集、訓練、評估的煙霧測試 |
 | `2026-12-11_r0_dataset.md` | R0：10 個任務的本機資料集與示範數清單 |
 
