@@ -189,3 +189,90 @@ R4 結果表
 seed 1000 的六個設定跑完時，寫 course_ml/results/R_seed1000.md：
 一張「模型 × N」的平均成功率表、各任務成功率表、每個設定的時間，以及你不確定的地方。
 ```
+
+## Prompt S（檢查與評估部分）｜S 階段：S0 檢查、D 資料夾、S1 評估
+
+> 使用者 2026-12-13 在機器 A 給的 prompt 原文，未修改。同一時間另一個 Claude Code 視窗負責 S 階段的訓練佇列（S2–S4），那份 prompt 不在這一節。
+
+```text
+你在機器 A  裡工作，分支 course-ml。先讀 CLAUDE.md、course_ml/PROMPTS.md、course_ml/results/R_all_seeds.md。
+這是課程專題支線的 S 階段（檢查與評估部分）。把這份 prompt 接在 course_ml/PROMPTS.md 後面。
+另一個 Claude Code 視窗正在同一個資料夾跑訓練佇列（S2–S4）。規則：
+- 不啟動任何訓練，不動它的 tmux 與 course_ml/outputs/s 以外它產生的東西。
+- 評估可以跑（GPU 約 2 GB），一次只跑一個評估。
+- 只 commit 自己產生的檔案（git add 指定路徑）。評估結果寫進 course_ml/results/S1_runs.csv（欄位同 runs.csv），不要改 runs.csv。
+- 不用每步等我；每做完一項就回報，遇到下面寫「停下來」的地方才停。
+
+S0 兩項檢查（不用 GPU）
+- 用資料集的成功欄位，列出這 500 集裡最後沒有成功的示範
+  （episodes.csv 顯示 box-close 有 7 集、door-open 有 2 集走滿 500 步）。只回報，不重訓。
+- 從 18 份 eval_raw 整理「每個任務 × 每個評估位置（第 1–20 集）」在 18 個設定中成功幾次，存成 results/S0_per_episode.csv。
+  已知 drawer-open 有 7 個位置 18 個設定全失敗、9 個全成功；reach 有 9 個位置從未成功。
+  對這兩個任務：把 20 個評估位置的起始畫面各存一張圖，印出模擬器在這些位置的物體與目標座標，
+  和訓練示範的座標範圍比較；並說明第 k 集對應到哪一個 reset seed。
+- 寫 results/S0_checks.md。
+
+D 整理要放 Google Drive 的資料夾（S0 做完就做）
+- 建一個資料夾，放在 Windows 檔案總管打得開的位置（告訴我完整路徑）。這是 CLAUDE.md「不放 /mnt/c」的例外，我同意。
+- 結構：
+  01_videos/<模型>_n<N>_s<seed>/<任務>/ep<兩位數編號>_<success 或 fail>.mp4
+  01_videos/index.csv（模型、N、seed、任務、第幾集、reset seed、成功與否、影片相對路徑）
+  02_figures/（S0 的起始畫面圖、B 的 demo_count_curve.png）
+  03_report/、04_slides/（空資料夾，給組員用）
+  README.txt（每個資料夾放什麼、檔名怎麼讀、lerobot-eval 每個任務只錄前 10 集）
+- 影片先放：SmolVLA 與 ACT 的 N=10、50，seed 1000，全部 10 個任務。成功與否從 eval_raw 對應。
+- 用複製，不要搬移原始輸出。回報檔案數與總大小；超過 5 GB 就停下來問我要不要縮減。
+- 我會自己把這個資料夾上傳到 Google Drive，你不用處理上傳。
+
+S1 縮短每次連續執行的步數（只評估）
+- 對象：N=50 的 6 個 checkpoint（SmolVLA、ACT 各 3 個 seed）。
+- ACT 的 n_action_steps 由 100 改 25；SmolVLA 由 50 改 10。
+  先確認評估時能不能覆寫這個設定、旗標叫什麼；不能就停下來回報。
+- model 欄：act_nas25、smolvla_nas10。回報每個設定的評估時間。
+- 這 6 個評估的影片也照 D 的規則加進 01_videos，並更新 index.csv。
+- 寫 results/S1_action_steps.md：和 R 階段同一批 checkpoint 的原始結果逐任務並排，
+  特別列出 drawer-open 與 reach 那些「從未成功」的位置有沒有變化。
+```
+
+## Prompt S（訓練部分）｜S 階段：S2–S4 訓練佇列
+
+> 使用者 2026-12-13 在機器 A 給的 prompt 原文，未修改。同一時間另一個 Claude Code 視窗負責 S 階段的檢查與評估（S0、D、S1），那份 prompt 在上一節。
+
+```text
+你在機器 A 裡工作，分支 course-ml。先讀 CLAUDE.md、course_ml/PROMPTS.md、course_ml/results/R_all_seeds.md。
+這是課程專題支線的 S 階段（訓練部分）。把這份 prompt 接在 course_ml/PROMPTS.md 後面。
+工作方式、佇列（tmux、可續跑、一次一個 GPU 訓練）、停止條件、同步到 course_ml_2026 的方式，都和 R 階段相同，只改兩點：
+- 另一個 Claude Code 視窗會在同一個資料夾做檢查與評估（S0、S1），GPU 約用 2 GB。
+  所以「其他程式佔用 GPU」的停止門檻由 2 GB 改成 5 GB。
+- 你只 commit 自己產生的檔案（git add 指定路徑）。結果寫進 runs.csv；另一個視窗寫 S1_runs.csv，不要動它。
+這一階段因為有別的工作同時在跑，steps/s 與時間只記錄、不拿來和 R 階段比較。
+資料集、10 個任務、splits、評估方式（每任務 20 集、--seed=1000、--eval.batch_size=5）不變。
+
+S2 預訓練有沒有幫助
+- SmolVLA，只保留視覺語言模型的權重，動作頭隨機初始化
+  （K 階段報告裡 --policy.type=smolvla 加 --policy.load_vlm_weights=true 的那條路）。
+- 先把它的設定和 smolvla_base_mw 的 config 逐項比對：除了「動作頭與投影層的初始權重」以外都要相同
+  （chunk_size、n_action_steps、凍結哪些部分、學習率與排程、影像大小）。把比對表給我看；對不齊的項目停下來問。
+- N=10、50 × seed 1000、1001、1002，20,000 步、batch 16。model 欄：smolvla_noexpert。
+
+S3 訓練步數夠不夠
+- N=50、seed 1000 各一次：SmolVLA 60,000 步（每 20,000 步存 checkpoint）、ACT 147,000 步（每 49,000 步存）。
+  每個 checkpoint 都評估。model 欄：smolvla_long、act_long，note 欄寫步數。
+- 學習率排程會依總步數縮放，所以這裡的第一個 checkpoint 和 R 階段的結果不是同一條件，報告裡要寫明。
+
+S4 X-VLA
+- 從 lerobot/xvla-base 微調，用 CLAUDE.md §5 的官方建議設定，batch size 8。
+  輸入清單的問題照 K5 對 SmolVLA 的做法處理。
+- 步數：先跑 2,000 步量 steps/s 與 max_memory_reserved。量的時候確認另一個視窗沒有在評估
+  （看 nvidia-smi 與 tmux），再照 R2 的規則定步數（訓練時間對齊 R 階段 SmolVLA 20,000 步的 4,149 秒）。
+  max_memory_reserved 超出 24 GB 就停。
+- 第一個設定（N=50、seed 1000）評估完，10 個任務合計成功率低於 10% 就停下來回報。
+- N=10、25、50 × seed 1000、1001、1002，共 9 個設定。
+  順序：seed 1000 的 N=50、10、25 → seed 1001 → seed 1002。model 欄：xvla。
+
+佇列順序：S2 → S3 → S4。每個階段跑完寫 course_ml/results/S<編號>_*.md（表格、觀察、不確定的地方）。
+全部完成後寫 S_summary.md，回答三個問題，每題附數字，分不出差別就直接寫分不出：
+(1) 動作頭的預訓練有沒有幫助，在 N=10 與 50 是否不同；
+(2) 加長訓練有沒有改善；
+(3) X-VLA 的曲線形狀和 SmolVLA 是否相同。
+```
