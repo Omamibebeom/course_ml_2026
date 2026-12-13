@@ -1,5 +1,5 @@
 # R 階段佇列（課程專題支線，機器 A）：照 R3 的順序訓練＋評估 18 個設定，一次只跑一個 GPU 工作
-# 用法：tmux new-session -d -s r_queue "bash ~/vla-bringup/course_ml/scripts/r_queue.sh >> ~/vla-bringup/course_ml/outputs/r/queue_console.log 2>&1"
+# 用法：tmux new-session -d -s r_queue "bash ~/vla-bringup/course_ml/train_vla/r_queue.sh >> ~/vla-bringup/course_ml/outputs/r/queue_console.log 2>&1"
 #   看進度：tail -f ~/vla-bringup/course_ml/outputs/r/queue.log，或看 course_ml/results/R_progress.md
 #   queue_console.log 另外留住 bash 自己的錯誤訊息（tmux 視窗在佇列結束時會關掉）
 # 續跑：重新執行同一行。有 DONE 的設定直接跳過；訓練中斷的設定整個重訓（舊的 train/ 改名保留），評估中斷的只重跑評估
@@ -32,7 +32,7 @@ log() {
 stop() {   # 停止條件：寫下原因、更新 R_progress.md、結束佇列
   echo "$(date '+%F %T') $*" > $R/STOP
   log "STOP: $*"
-  python course_ml/scripts/r_progress.py > /dev/null
+  python course_ml/train_vla/r_progress.py > /dev/null
   exit 1
 }
 
@@ -57,7 +57,7 @@ run_job() {   # 用法：run_job <資料夾> <train 或 eval> <指令與參數..
     local sampler=$!
     local start=$(date +%s)
     log "start $dir $name (attempt $attempt)"
-    python course_ml/scripts/r_progress.py > /dev/null
+    python course_ml/train_vla/r_progress.py > /dev/null
     HF_HUB_DISABLE_IMPLICIT_TOKEN=1 "$@" > $dir/$name.log 2>&1
     code=$?
     echo "$start $(date +%s)" > $dir/${name}_time.txt
@@ -97,7 +97,7 @@ for seed in 1000 1001 1002; do
         if [ -d $r2/train ]; then mv $r2/train $r2/train_interrupted_$(date +%s); fi
         run_job $r2 train python scripts/train_with_mem.py --policy.type=act "$ACT_FEATURES" $DATA $COMMON \
           --steps=2000 --seed=1000 --output_dir=$r2/train --job_name=r2_act2000
-        python course_ml/scripts/r_train_summary.py $r2 || stop "R2（ACT 2,000 步）出現 NaN 或 loss 沒有下降"
+        python course_ml/train_vla/r_train_summary.py $r2 || stop "R2（ACT 2,000 步）出現 NaN 或 loss 沒有下降"
         touch $r2/TRAIN_DONE
       fi
       # 只確認評估指令吃得下 ACT 的 checkpoint：reach-v3 跑 5 集，不算進結果
@@ -108,8 +108,8 @@ for seed in 1000 1001 1002; do
           --policy.device=cuda --output_dir=$r2/eval
         touch $r2/EVAL_DONE
       fi
-      python course_ml/scripts/r_act_steps.py || stop "R2 算不出 ACT 的步數"
-      python course_ml/scripts/r_progress.py > /dev/null
+      python course_ml/train_vla/r_act_steps.py || stop "R2 算不出 ACT 的步數"
+      python course_ml/train_vla/r_progress.py > /dev/null
       git add $RESULTS
       git commit -q -m "課程專題 R2：ACT 正式步數 $(cat $R/act_steps.txt)" -- $RESULTS || log "commit failed (R2)"
     fi
@@ -123,7 +123,7 @@ for seed in 1000 1001 1002; do
       train_cmd=(python scripts/train_with_mem.py --policy.type=act "$ACT_FEATURES")
     fi
     train_cmd+=($DATA)
-    if [ $n != 50 ]; then train_cmd+=("--dataset.episodes=$(python course_ml/scripts/r_episodes.py $n)"); fi
+    if [ $n != 50 ]; then train_cmd+=("--dataset.episodes=$(python course_ml/train_vla/r_episodes.py $n)"); fi
     train_cmd+=($COMMON --steps=$steps --save_freq=10000 --seed=$seed --output_dir=$dir/train --job_name=$config)
 
     if [ ! -f $dir/TRAIN_DONE ]; then
@@ -134,7 +134,7 @@ for seed in 1000 1001 1002; do
         echo "訓練曾中斷（舊的輸出在 $moved），整個重訓" >> $dir/note.txt
       fi
       run_job $dir train "${train_cmd[@]}"
-      python course_ml/scripts/r_train_summary.py $dir || stop "$config 訓練出現 NaN 或 loss 沒有下降：$(cat $dir/train_summary.json)"
+      python course_ml/train_vla/r_train_summary.py $dir || stop "$config 訓練出現 NaN 或 loss 沒有下降：$(cat $dir/train_summary.json)"
       touch $dir/TRAIN_DONE
     fi
 
@@ -149,7 +149,7 @@ for seed in 1000 1001 1002; do
       touch $dir/EVAL_DONE
     fi
 
-    python course_ml/scripts/eval_to_runs.py $dir/eval/eval_info.json $model $n $seed "$(cat $dir/note.txt 2> /dev/null | tr '\n' ' ')"
+    python course_ml/train_vla/eval_to_runs.py $dir/eval/eval_info.json $model $n $seed "$(cat $dir/note.txt 2> /dev/null | tr '\n' ' ')"
 
     # R1 的健康檢查：4 個 easy 任務合計 80 集，一集都沒成功就停
     if [ $config = smolvla_n50_s1000 ]; then
@@ -167,7 +167,7 @@ for seed in 1000 1001 1002; do
     rm -rf $dir/train/checkpoints/$last_step/training_state
 
     touch $dir/DONE
-    python course_ml/scripts/r_progress.py > /dev/null
+    python course_ml/train_vla/r_progress.py > /dev/null
     git add $RESULTS
     git commit -q -m "課程專題 R：$config 完成" -- $RESULTS || log "commit failed ($config)"
     log "done $config"

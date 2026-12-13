@@ -1,6 +1,6 @@
 # K5：SmolVLA 訓練煙霧測試，設定比照 A3（results/A/2026-11-13_smoke_smolvla.md），只換資料集與 rename_map
 # 做法比照 scripts/run_vram_table.sh 的 run_cell：先記 nvidia-smi 基準，背景每 0.5 秒取樣，訓練 log 與結束碼各存一個檔
-# 用法：bash course_ml/scripts/run_k5_smolvla.sh（會自己 cd 到 repo、載入 course_ml/env_mw.sh；建議放在 tmux 裡跑）
+# 用法：bash course_ml/train_vla/run_k5_smolvla.sh（會自己 cd 到 repo、載入 course_ml/env_mw.sh；建議放在 tmux 裡跑）
 # --policy.path 指向 make_smolvla_base_mw.py 做的複製（權重同 smolvla_base，只改 input_features），先跑那支腳本；
 # 原因：直接用 lerobot/smolvla_base，checkpoint 會沿用 state 6 維與 camera1～3，lerobot-eval 比對模擬器時會停下來（K6 前兩次的錯誤）
 

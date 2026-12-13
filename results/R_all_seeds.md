@@ -2,13 +2,13 @@
 
 > 2026-12-13 寫。訓練 seed 1000、1001、1002 各六個設定（SmolVLA、ACT 各 N = 10、25、50），共 18 個設定，在 2026-12-13 14:08 全部評估完。
 > 數字來源：各任務結果在 `course_ml/results/runs.csv`，每個設定的完整指令與訓練數字在 `course_ml/results/R_configs.csv`。
-> 表 1、3、4 由 `python course_ml/scripts/r_tables.py 1000 1001 1002` 產生，只有表 4 的備註欄是手動縮短的。表 2 的各 seed 數字由 `r_tables.py <seed>` 產生，平均與標準差是手算的。
+> 表 1、3、4 由 `python course_ml/train_vla/r_tables.py 1000 1001 1002` 產生，只有表 4 的備註欄是手動縮短的。表 2 的各 seed 數字由 `r_tables.py <seed>` 產生，平均與標準差是手算的。
 > seed 1000 單獨的結果見 `R_seed1000.md`。
 > 標記：✅ 已查證／🔶 推論／❌ 待確認。
 
 ## 共同設定
 
-和 `R_seed1000.md` 相同，只差在訓練 seed 有 1000、1001、1002 三個。評估一律用 `--seed=1000`，三個訓練 seed 都一樣（✅ `course_ml/scripts/r_queue.sh` 第 127 行訓練用 `--seed=$seed`，第 146 行評估用 `--seed=1000`）。
+和 `R_seed1000.md` 相同，只差在訓練 seed 有 1000、1001、1002 三個。評估一律用 `--seed=1000`，三個訓練 seed 都一樣（✅ `course_ml/train_vla/r_queue.sh` 第 127 行訓練用 `--seed=$seed`，第 146 行評估用 `--seed=1000`）。
 
 ## 表 1｜模型 × N：10 個任務合計的成功率（三個 seed 加總）
 
@@ -94,4 +94,4 @@
 5. **時間的量測。** WSL 的時鐘有時快約 9.3%，表 4 的時間可能偏大；兩個模型的時間比例不受影響。
 6. **中斷。** 只有 smolvla_n25_s1000 中斷過（兩次重開機，都從頭重訓，見 `R_seed1000.md` 第 6 點）。✅ `queue.log` 裡 18 個設定共有 20 次訓練開始（18 次加上那兩次），沒有重試，也沒有非 0 的結束碼。
 7. **GPU 有沒有被其他程式佔用。** 18 個設定的 nvidia-smi 峰值都在 4.8–5.3 GB，和自己的用量相符，沒有看到其他程式佔用超過 2 GB 的跡象。
-8. **`runs.csv` 的 `who` 欄** 填 `machineA`。
+8. **`runs.csv` 的 `who` 欄** 原本填 `machineA`，2026-12-13 改成 `A`，和 B 的 `B` 一致。

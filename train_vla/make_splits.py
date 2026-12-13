@@ -1,5 +1,5 @@
 # R0：示範數清單。每個任務取 episode_index 最小的前 N 集（N = 10、25、50），存成 course_ml/data/splits.csv，給組員用
-# 執行（在 repo 根目錄）：python course_ml/scripts/make_splits.py
+# 執行（在 repo 根目錄）：python course_ml/train_vla/make_splits.py
 # episode_index 是原資料集 lerobot/metaworld_mt50 的編號（和 episodes.csv、metaworld_mt50_state.npz 相同）
 import csv
 

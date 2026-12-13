@@ -3,7 +3,7 @@
 # 第二段第一次載入時，datasets 函式庫會把 parquet 轉成 Arrow 快取（$HF_HOME/datasets/parquet），之後訓練直接沿用。
 # 中斷後重跑同一個指令即可續傳：已下載完的檔案會跳過，沒下載完的接著下載。
 # 用法（先 source course_ml/env_mw.sh）：
-#   HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/scripts/download_metaworld.py
+#   HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/train_vla/download_metaworld.py
 import time
 
 import numpy as np

@@ -1,7 +1,7 @@
 # K5 通過條件 ③：存出的 checkpoint 能重新載入，並完成一次前向計算（CLAUDE.md §8）
 # 內容和 scripts/check_checkpoint.py 相同，只把輸入改成參數：那支腳本寫死 SO100 的 samples/sample_obs.pt，而且不能改它
 # 用法（先 source course_ml/env_mw.sh）：
-#   python course_ml/scripts/check_checkpoint_mw.py <checkpoint 的 pretrained_model 資料夾> course_ml/samples/sample_obs_mw.pt
+#   python course_ml/train_vla/check_checkpoint_mw.py <checkpoint 的 pretrained_model 資料夾> course_ml/samples/sample_obs_mw.pt
 import sys
 
 import torch

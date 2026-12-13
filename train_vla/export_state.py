@@ -1,5 +1,5 @@
 # T0：從 lerobot/metaworld_mt50 匯出每一幀的 39 維狀態、4 維動作與索引（不讀影像欄位），另存每集一列的 episodes.csv，給組員用
-# 執行（在 repo 根目錄）：source course_ml/env_mw.sh && HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/scripts/export_state.py
+# 執行（在 repo 根目錄）：source course_ml/env_mw.sh && HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/train_vla/export_state.py
 # npz 的 key：environment_state (幀數, 39)、action (幀數, 4)、action_clipped (幀數, 4)、episode_index、frame_index、task_id；依 (episode_index, frame_index) 排序
 # action 是原資料集的值；action_clipped 是裁到 [-1, 1] 的值（R0 加的，和 R 階段訓練用的資料集同一個規則）
 import glob

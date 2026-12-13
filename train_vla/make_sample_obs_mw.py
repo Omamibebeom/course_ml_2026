@@ -1,6 +1,6 @@
 # 存一筆 Meta-World 的觀測（第 0 集第 0 幀），格式和 samples/sample_obs.pt 相同：資料集的 key、沒有 batch 維度、影像是 0～1 的浮點數、task 字串
 # 給 check_checkpoint_mw.py 用（K5 通過條件 ③：checkpoint 能重新載入並完成一次前向計算）
-# 用法（先 source course_ml/env_mw.sh）：HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/scripts/make_sample_obs_mw.py
+# 用法（先 source course_ml/env_mw.sh）：HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/train_vla/make_sample_obs_mw.py
 import torch
 
 from lerobot.datasets.lerobot_dataset import LeRobotDataset

@@ -1,6 +1,6 @@
 # K3：不下載任何資料，只向 Hugging Face Hub 查詢資料集的檔案清單：總大小、檔案數、各資料夾的大小與檔案數、最大的檔案
 # 用法（先 source course_ml/env_mw.sh）：
-#   HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/scripts/list_hub_files.py lerobot/metaworld_mt50
+#   HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/train_vla/list_hub_files.py lerobot/metaworld_mt50
 import sys
 
 from huggingface_hub import HfApi, constants

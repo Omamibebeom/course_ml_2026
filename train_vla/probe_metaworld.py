@@ -3,7 +3,7 @@
 # 第二段只載前 3 集（LeRobotDataset 的 episodes 參數只下載這 3 集所在的檔案）：第一筆 action、每集第 0／1 幀的狀態，
 # 並把每集第 0、1 幀存成 PNG，檢查目標球位置與影像方向。
 # 用法（先 source course_ml/env_mw.sh）：
-#   HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/scripts/probe_metaworld.py
+#   HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/train_vla/probe_metaworld.py
 import os
 
 import numpy as np

@@ -1,7 +1,7 @@
 # K2：用 LeRobot 0.7.0 的方式建立 Meta-World 環境，reset 後走 100 步隨機動作，
 # 印出觀測、動作空間、一集最多幾步、成功欄位，量繪圖速度，最後印出實際負責繪圖的 OpenGL 實作。
 # 用法（先 source course_ml/env_mw.sh）：
-#   MUJOCO_GL=egl python course_ml/scripts/probe_sim.py pick-place-v3 course_ml/outputs/k2/sim_frame_egl.png
+#   MUJOCO_GL=egl python course_ml/train_vla/probe_sim.py pick-place-v3 course_ml/outputs/k2/sim_frame_egl.png
 import os
 import sys
 import time

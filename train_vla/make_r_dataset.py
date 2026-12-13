@@ -1,5 +1,5 @@
 # R0：做一份只含 10 個任務、動作裁到 [-1, 1] 的本機資料集（500 集），用 LeRobotDataset 的建立 API 重寫
-# 執行（在 repo 根目錄）：source course_ml/env_mw.sh && HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/scripts/make_r_dataset.py <輸出資料夾> [只做前幾集]
+# 執行（在 repo 根目錄）：source course_ml/env_mw.sh && HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/train_vla/make_r_dataset.py <輸出資料夾> [只做前幾集]
 # 正式版輸出到 course_ml/outputs/r/dataset（repo_id local/metaworld_r10_clip）；第二個參數只在試跑時用
 # 集數順序：依原 episode_index 由小到大，新的第 k 集 = splits.csv 裡 N=50 那 500 集中第 k 小的原 episode_index
 # 除了 action 換成裁切後的值，其他欄位（影像、狀態、39 維、reward、success、task_id、任務文字）照原資料集逐幀寫入

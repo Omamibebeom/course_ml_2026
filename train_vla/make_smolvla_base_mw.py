@@ -2,7 +2,7 @@
 # 原因：直接用 --policy.path=lerobot/smolvla_base 訓練，checkpoint 會沿用它的 state 6 維與 camera1～3，lerobot-eval 比對模擬器時會停下來；
 #       命令列的 --policy.input_features 只會合併進原本的清單，刪不掉 camera2、camera3（K6 前兩次的錯誤）
 # 權重檔與其他檔案原封不動複製；訓練時改用 --policy.path=course_ml/outputs/smolvla_base_mw
-# 用法（先 source course_ml/env_mw.sh）：python course_ml/scripts/make_smolvla_base_mw.py
+# 用法（先 source course_ml/env_mw.sh）：python course_ml/train_vla/make_smolvla_base_mw.py
 import json
 import os
 import shutil

@@ -1,0 +1,38 @@
+# ML 期末專題：預訓練機器人模型微調 vs 從零訓練，示範資料要多少才夠？
+
+資料是 Meta-World 模擬手臂的示範（Hugging Face 上的 `lerobot/metaworld_mt50`）。比較三類做法在每個任務 10、25、50 條示範時的任務成功率：
+
+- ① 狀態向量基線（kNN、線性模型、MLP）：成員 B
+- ② 從零訓練的影像策略（ACT）：成員 A
+- ③ 微調預訓練模型 SmolVLA：成員 A
+
+這份 README 由成員 A 建立，B、C 可以補上自己的部分。
+
+## 資料夾
+
+| 路徑 | 負責 | 內容 |
+|---|---|---|
+| `train_vla/` | 成員 A | ②③ 的資料準備、訓練、評估與結果整理程式，說明見 `train_vla/README.md` |
+| `baseline/` | 成員 B | ① 的程式（由 B 建立） |
+| `analysis/` | 成員 C | 畫圖與分析程式（由 C 建立） |
+| `data/` | 共用 | `splits.csv`：每個任務在 N=10、25、50 時用哪幾集（A、B 用同一份）。`metaworld_mt50_state.npz`：每一幀的 39 維狀態、4 維動作（含裁到 [-1, 1] 的 `action_clipped`）與索引。`episodes.csv`：每集一列的索引 |
+| `results/` | 共用 | `runs.csv`：結果表，一列是一次「模型 × 示範數 × seed × 任務」的評估，欄位是 model、n_demos、train_seed、task、n_success、n_episodes、who（填 A、B、C）、date、note。A 的其他結果檔見下一節 |
+
+A 的其他檔案也放在根目錄：`env_mw.sh`（載入 A 的訓練環境）、`env/`（訓練環境的套件清單）、`samples/`（模擬器畫面範例）、`PROMPTS.md`（A 給 Claude Code 的各階段指示原文）。
+
+## results/ 裡 A 的檔案
+
+| 檔案 | 內容 |
+|---|---|
+| `R_all_seeds.md` | ②③ 三個 seed 的總表：成功率、各任務結果、每個設定的時間、不確定的地方 |
+| `R_seed1000.md` | seed 1000 單獨的結果（較早寫的） |
+| `R_configs.csv` | 18 個設定各自的完整指令與訓練數字 |
+| `R_progress.md` | 佇列跑完時的進度快照 |
+| `eval_raw/` | 18 次評估的 `lerobot-eval` 原始輸出（`eval_info.json`），檔名是設定名稱，例如 `act_n25_s1002.json` 是 ACT、N=25、訓練 seed 1002 |
+| `2026-12-06_k_smoke.md` | K 階段：模擬器、資料集、訓練、評估的煙霧測試 |
+| `2026-12-11_r0_dataset.md` | R0：10 個任務的本機資料集與示範數清單 |
+
+## 路徑的寫法
+
+- A 的文件與程式以 A 本機的 `vla-bringup` 為根目錄，所以路徑前面多一層 `course_ml/`。例如 `course_ml/results/runs.csv` 就是這個 repo 的 `results/runs.csv`。
+- 2026-12-13 把 A 的程式從 `scripts/` 移到 `train_vla/`。較早的文件與紀錄（`PROMPTS.md`、`R_seed1000.md`、`R_progress.md`、K 與 R0 的文件）保留原樣，裡面寫的 `course_ml/scripts/` 就是現在的 `train_vla/`。

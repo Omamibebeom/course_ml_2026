@@ -1,5 +1,5 @@
 # R2：ACT 的正式步數 = 讓 ACT 的訓練時間約等於 SmolVLA 20,000 步的時間，取整到千位，上限 100,000
-# 用法：python course_ml/scripts/r_act_steps.py（佇列在 R2 跑完後執行；結果寫進 course_ml/outputs/r/act_steps.txt）
+# 用法：python course_ml/train_vla/r_act_steps.py（佇列在 R2 跑完後執行；結果寫進 course_ml/outputs/r/act_steps.txt）
 # 兩邊的 steps/s 都是 r_train_summary.py 用 log 時間戳算的「第 200 步之後」的平均（SmolVLA：R1 的 20,000 步；ACT：R2 的 2,000 步）
 import json
 

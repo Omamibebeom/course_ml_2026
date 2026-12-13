@@ -1,5 +1,5 @@
 # R0 驗證：本機資料集和原資料集 lerobot/metaworld_mt50 對照
-# 執行（在 repo 根目錄）：source course_ml/env_mw.sh && HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/scripts/check_r_dataset.py course_ml/outputs/r/dataset
+# 執行（在 repo 根目錄）：source course_ml/env_mw.sh && HF_HUB_DISABLE_IMPLICIT_TOKEN=1 python course_ml/train_vla/check_r_dataset.py course_ml/outputs/r/dataset
 # (1) 集數、每任務集數、每集幀數 (2) 裁切後 action 的最大最小值，且逐值等於「原 action 裁到 [-1, 1]」
 # (3) 任務文字和模擬器（MetaworldEnv.task_description，lerobot-eval 給 policy 的句子）逐一比對 (4) 隨機 3 集逐幀比對影像與狀態
 import csv

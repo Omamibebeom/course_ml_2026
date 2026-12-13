@@ -1,6 +1,6 @@
 # 依 course_ml/outputs/r/ 的狀態重寫 course_ml/results/R_progress.md（一行一個設定：狀態、成功率、花費時間）
 # 與 course_ml/results/R_configs.csv（每個設定的完整指令、steps/s、記憶體、訓練總時間、loss@100 與最後一步的 loss）
-# 用法：python course_ml/scripts/r_progress.py（佇列每換一個狀態就執行一次；也可以手動執行）。兩個檔都整個重寫，不要手動改
+# 用法：python course_ml/train_vla/r_progress.py（佇列每換一個狀態就執行一次；也可以手動執行）。兩個檔都整個重寫，不要手動改
 import csv
 import datetime
 import json
@@ -36,8 +36,8 @@ def h_mm(m):
 
 now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
 out = ["# R 階段進度（課程專題，機器 A）", "",
-       f"> 由 `course_ml/scripts/r_progress.py` 依 `course_ml/outputs/r/` 的狀態產生（{now}），不要手動改。",
-       "> 佇列：`course_ml/scripts/r_queue.sh`（tmux session `r_queue`）。狀態是「訓練中／評估中」但佇列沒有在跑，代表上次被中斷；重跑佇列會從那裡接著做。",
+       f"> 由 `course_ml/train_vla/r_progress.py` 依 `course_ml/outputs/r/` 的狀態產生（{now}），不要手動改。",
+       "> 佇列：`course_ml/train_vla/r_queue.sh`（tmux session `r_queue`）。狀態是「訓練中／評估中」但佇列沒有在跑，代表上次被中斷；重跑佇列會從那裡接著做。",
        "> 時間是 `date +%s` 量的牆上時間（h:mm）。", ""]
 stop = read_text(R + "/STOP")
 if stop != "":

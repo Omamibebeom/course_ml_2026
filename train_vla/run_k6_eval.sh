@@ -1,6 +1,6 @@
 # K6：用 K5 的 checkpoint 跑 lerobot-eval，2 個任務 × 各 5 集。--eval.batch_size 用 1 和 5 各跑一次，回答「同時跑多個環境」在這台可不可行
 # 做法比照 run_k5_smolvla.sh：先記 nvidia-smi 基準，背景每 0.5 秒取樣，log 與結束碼各存一個檔
-# 用法：bash course_ml/scripts/run_k6_eval.sh（會自己 cd 到 repo、載入 course_ml/env_mw.sh；建議放在 tmux 裡跑）
+# 用法：bash course_ml/train_vla/run_k6_eval.sh（會自己 cd 到 repo、載入 course_ml/env_mw.sh；建議放在 tmux 裡跑）
 
 cd ~/vla-bringup
 source course_ml/env_mw.sh

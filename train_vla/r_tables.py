@@ -1,6 +1,6 @@
 # 從 runs.csv 與 R_configs.csv 產生 R 階段報告用的 markdown 表格（課程專題支線）
-# 用法：python course_ml/scripts/r_tables.py 1000             只看 seed 1000
-#       python course_ml/scripts/r_tables.py 1000 1001 1002  多個 seed：成功集數加總後算成功率
+# 用法：python course_ml/train_vla/r_tables.py 1000             只看 seed 1000
+#       python course_ml/train_vla/r_tables.py 1000 1001 1002  多個 seed：成功集數加總後算成功率
 import csv
 import sys
 

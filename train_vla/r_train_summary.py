@@ -1,5 +1,5 @@
 # 從 <設定資料夾>/train.log 算出 loss@100、最後一步的 loss、第 200 步之後的 steps/s、峰值記憶體，寫進 train_summary.json
-# 用法：python course_ml/scripts/r_train_summary.py course_ml/outputs/r/<設定>
+# 用法：python course_ml/train_vla/r_train_summary.py course_ml/outputs/r/<設定>
 # 出現 NaN，或最後一步的 loss 沒有低於第 100 步時，結束碼 1（佇列看到就停，R 階段的停止條件）
 # 算法同 scripts/parse_train_log.py：log 第 1000 步以後會縮寫成 1K、2K，所以第 n 筆紀錄的步數用 n × 100 推回來（佇列固定 --log_freq=100）
 # steps/s 用 log 的時間戳（系統時鐘）算，不用 step_s（perf_counter；這台 WSL 有時快約 9.3%）
