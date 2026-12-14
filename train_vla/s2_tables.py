@@ -1,7 +1,8 @@
 # 從 runs.csv、S_configs.csv、R_configs.csv 產生 S2 報告用的 markdown 表格：smolvla_noexpert 和 R 的 SmolVLA 比（課程專題支線）
-# 用法：python course_ml/train_vla/s2_tables.py
+# 用法：python course_ml/train_vla/s2_tables.py（原評估，runs.csv）；加 f0fix 改用第 0 幀修正後的重評（S5_runs.csv，另一個視窗產生）
 import csv
 import statistics
+import sys
 
 seeds = ["1000", "1001", "1002"]
 ns = ["10", "50"]
@@ -11,16 +12,23 @@ tasks = ["reach-v3", "button-press-v3", "drawer-open-v3", "door-open-v3", "bin-p
 # 受第 0 幀錯誤影響的 5 個任務（S5_frame0_fix.md 第 4 節）
 frame0_tasks = ["reach-v3", "drawer-open-v3", "box-close-v3", "pick-place-v3", "assembly-v3"]
 
-# 各「模型 × N × seed × 任務」的成功集數與集數
+path = "course_ml/results/runs.csv"
+label = ""
+if len(sys.argv) > 1 and sys.argv[1] == "f0fix":
+    path = "course_ml/results/S5_runs.csv"
+    label = "；第 0 幀修正後"
+
+# 各「模型 × N × seed × 任務」的成功集數與集數；S5_runs.csv 的 model 欄多 _f0fix，去掉後和 runs.csv 同名
 n_success = {}
 n_episodes = {}
-for row in csv.DictReader(open("course_ml/results/runs.csv")):
-    if row["model"] in models and row["n_demos"] in ns and row["train_seed"] in seeds:
-        key = (row["model"], row["n_demos"], row["train_seed"], row["task"])
+for row in csv.DictReader(open(path)):
+    model = row["model"].replace("_f0fix", "")
+    if model in models and row["n_demos"] in ns and row["train_seed"] in seeds:
+        key = (model, row["n_demos"], row["train_seed"], row["task"])
         n_success[key] = int(row["n_success"])
         n_episodes[key] = int(row["n_episodes"])
 
-print("### 各 seed 的成功率（10 個任務合計，每格 200 集）")
+print(f"### 各 seed 的成功率（10 個任務合計，每格 200 集{label}）")
 print()
 print("| N | 訓練 seed | R：SmolVLA（動作頭有預訓練） | S2：smolvla_noexpert | 差（S2 − R，百分點） |")
 print("|---|---|---|---|---|")
@@ -66,7 +74,7 @@ for key in n_success:
     group_key = (model, n, seed, group)
     group_s[group_key] = group_s.get(group_key, 0) + n_success[key]
 
-print("### 受第 0 幀影響／不受影響的 5 個任務（成功集數；每格 100 集，加總列 300 集）")
+print(f"### 受第 0 幀影響／不受影響的 5 個任務（成功集數；每格 100 集，加總列 300 集{label}）")
 print()
 print("| N | 訓練 seed | 受影響：R | 受影響：S2 | 差 | 不受影響：R | 不受影響：S2 | 差 |")
 print("|---|---|---|---|---|---|---|---|")
@@ -89,7 +97,7 @@ for n in ns:
     print(line)
 print()
 
-print("### 各任務成功率（成功集數／集數，三個 seed 加總；＊ 是受第 0 幀影響的任務）")
+print(f"### 各任務成功率（成功集數／集數，三個 seed 加總；＊ 是受第 0 幀影響的任務{label}）")
 print()
 print("| 任務 | R N=10 | S2 N=10 | 差 | R N=50 | S2 N=50 | 差 |")
 print("|---|---|---|---|---|---|---|")
@@ -110,6 +118,10 @@ for task in tasks:
         line = line + f" {counts[1] - counts[0]:+d} |"
     print(line)
 print()
+
+# 修正後只印成功率的三個表；時間與 loss 和修正前相同
+if label != "":
+    sys.exit()
 
 # R 同 N、同 seed 的 loss，key 是 R 的設定名稱
 r_loss = {}
