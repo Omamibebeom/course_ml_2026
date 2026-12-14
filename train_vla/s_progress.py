@@ -69,6 +69,8 @@ formula = read_text(S + "/xvla_steps_formula.txt")
 if formula == "":
     formula = "還沒量"
 out.append("- X-VLA 步數：" + formula)
+out.append("- S4 評估：X-VLA 照官方設定用 bfloat16，lerobot-eval 無法把 bfloat16 動作轉成 numpy（12/14 15:29 評估檢查兩次 TypeError 後停止）；"
+           "使用者決定改用 `course_ml/train_vla/xvla_eval_fp32.py`：照原樣跑 lerobot-eval，只把 select_action 輸出的動作轉成 float32，模型仍用 bfloat16 計算。")
 out.append("- 各任務結果：`course_ml/results/runs.csv`（model 欄：smolvla_noexpert、smolvla_long、act_long、xvla；S3 的 note 欄寫 steps=<步數>）；"
            "每一行的完整指令與數字：`course_ml/results/S_configs.csv`。")
 out += ["", "| # | 階段 | 設定 | 評估的 checkpoint | 狀態 | 成功率（成功集數／集數） | 訓練 | 評估 | 備註 |",

@@ -4,6 +4,7 @@
 # 輸入清單照 K5 的做法：course_ml/outputs/xvla_base_mw 是 xvla-base 的複製，只把 input_features 改成一台相機與 4 維狀態（make_xvla_base_mw.py）
 # 步驟：(1) 等另一個視窗沒在用 GPU，跑 2,000 步量 steps/s 與 max_memory_reserved（超出 24 GB 就停），再用 reach-v3 5 集確認評估指令（不算結果）
 #       (2) xvla_steps.py 照 R2 的規則算步數  (3) 9 個設定；第一個（N=50、seed 1000）10 個任務合計成功率低於 10% 就停
+# 評估用 xvla_eval_fp32.py：lerobot-eval 加上把 bfloat16 動作轉成 float32（原本在 action.to("cpu").numpy() 出錯；使用者 2026-12-14 決定）
 
 source ~/vla-bringup/course_ml/train_vla/s_lib.sh
 
@@ -52,7 +53,7 @@ fi
 # 只確認評估指令吃得下 X-VLA 的 checkpoint：reach-v3 跑 5 集，不算進結果
 if [ ! -f $m/EVAL_DONE ]; then
   if [ -d $m/eval ]; then mv $m/eval $m/eval_interrupted_$(date +%s); fi
-  run_job $m eval lerobot-eval --policy.path=$m/train/checkpoints/last/pretrained_model "$RENAME_X" \
+  run_job $m eval python course_ml/train_vla/xvla_eval_fp32.py --policy.path=$m/train/checkpoints/last/pretrained_model "$RENAME_X" \
     --env.type=metaworld --env.task=reach-v3 --eval.n_episodes=5 --eval.batch_size=5 --seed=1000 --policy.device=cuda --output_dir=$m/eval
   touch $m/EVAL_DONE
   rm -rf $m/train/checkpoints/*/training_state
@@ -91,7 +92,7 @@ for seed in 1000 1001 1002; do
     if [ ! -f $dir/EVAL_DONE ]; then
       if [ -d $dir/eval ]; then mv $dir/eval $dir/eval_interrupted_$(date +%s); fi
       # lerobot-eval 會用命令列的 rename_map 蓋掉 checkpoint 裡存的（K6），要再給一次
-      run_job $dir eval lerobot-eval --policy.path=$dir/train/checkpoints/last/pretrained_model "$RENAME_X" $EVAL_ARGS --output_dir=$dir/eval
+      run_job $dir eval python course_ml/train_vla/xvla_eval_fp32.py --policy.path=$dir/train/checkpoints/last/pretrained_model "$RENAME_X" $EVAL_ARGS --output_dir=$dir/eval
       touch $dir/EVAL_DONE
     fi
 
