@@ -1,0 +1,32 @@
+{
+  "checkpoint": "outputs/jetarm_xvla_n50_s1001/checkpoints/010000/pretrained_model",
+  "policy_type": "xvla",
+  "heldout_episodes": [
+    42
+  ],
+  "stride": 1,
+  "n_samples": 137,
+  "horizon": 10,
+  "moving_dims": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "has_nan": false,
+  "mae_arm": 0.07135721296072006,
+  "mae_gripper": 0.18767236173152924,
+  "mae_first_step": 0.045175354927778244,
+  "nmae_all": 0.14772942662239075,
+  "nmae_arm": 0.14581672847270966,
+  "nmae_gripper": 0.15538008511066437,
+  "mae_per_dim": [
+    0.0574,
+    0.0616,
+    0.0914,
+    0.0751,
+    0.0,
+    0.1877
+  ]
+}

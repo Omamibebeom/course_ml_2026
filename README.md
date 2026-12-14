@@ -17,6 +17,7 @@
 | `analysis/` | 成員 C | 畫圖與分析程式（由 C 建立） |
 | `data/` | 共用 | `splits.csv`：每個任務在 N=10、25、50 時用哪幾集（A、B 用同一份）。`metaworld_mt50_state.npz`：每一幀的 39 維狀態、4 維動作（含裁到 [-1, 1] 的 `action_clipped`）與索引。`episodes.csv`：每集一列的索引 |
 | `results/` | 共用 | `runs.csv`：結果表，一列是一次「模型 × 示範數 × seed × 任務」的評估，欄位是 model、n_demos、train_seed、task、n_success、n_episodes、who（填 A、B、C）、date、note。A 的其他結果檔見下一節 |
+| `bonus_real_robot/` | 成員 A | **加分項目**（不屬於主要實驗）：在真實機器人資料（JetArm、SO-101）上做同一個比較，含機器 B（AMD AI server）的訓練程式、離線驗證結果、10 個 JetArm 實機任務設計。說明見 `bonus_real_robot/README.md` |
 
 A 的其他檔案也放在根目錄：`env_mw.sh`（載入 A 的訓練環境）、`env/`（訓練環境的套件清單）、`samples/`（模擬器畫面範例）、`PROMPTS.md`（A 給 Claude Code 的各階段指示原文）。
 

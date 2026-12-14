@@ -1,0 +1,31 @@
+{
+  "checkpoint": "outputs/smoke_jetarm_xvla/checkpoints/000600/pretrained_model",
+  "policy_type": "xvla",
+  "heldout_episodes": [
+    42
+  ],
+  "n_samples": 137,
+  "horizon": 10,
+  "moving_dims": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "has_nan": false,
+  "mae_arm": 0.14852392673492432,
+  "mae_gripper": 0.40736454725265503,
+  "mae_first_step": 0.1644999235868454,
+  "nmae_all": 0.2939247786998749,
+  "nmae_arm": 0.283088356256485,
+  "nmae_gripper": 0.33727043867111206,
+  "mae_per_dim": [
+    0.1861,
+    0.0998,
+    0.1544,
+    0.1538,
+    0.0,
+    0.4074
+  ]
+}

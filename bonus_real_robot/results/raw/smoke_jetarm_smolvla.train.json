@@ -1,0 +1,1 @@
+{"records": 6, "last_step": 600, "loss_first": 0.463, "loss_mid": 0.168, "loss_last": 0.141, "steps_per_s": 6.557, "train_minutes": 1.3, "max_memory_allocated_GiB": 3.58, "max_memory_reserved_GiB": 3.71, "total_memory_GiB": 31.86, "has_nan": false, "loss_decreased": true}

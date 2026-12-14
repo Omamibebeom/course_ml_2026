@@ -1,0 +1,32 @@
+{
+  "checkpoint": "outputs/jetarm_act_n10_s1001/checkpoints/035000/pretrained_model",
+  "policy_type": "act",
+  "heldout_episodes": [
+    42
+  ],
+  "stride": 1,
+  "n_samples": 137,
+  "horizon": 10,
+  "moving_dims": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "has_nan": false,
+  "mae_arm": 0.08132708072662354,
+  "mae_gripper": 0.1707516461610794,
+  "mae_first_step": 0.0459926538169384,
+  "nmae_all": 0.1607736349105835,
+  "nmae_arm": 0.16562435030937195,
+  "nmae_gripper": 0.14137087762355804,
+  "mae_per_dim": [
+    0.064,
+    0.0666,
+    0.1058,
+    0.089,
+    0.0,
+    0.1708
+  ]
+}

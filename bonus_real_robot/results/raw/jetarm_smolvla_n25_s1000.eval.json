@@ -1,0 +1,31 @@
+{
+  "checkpoint": "outputs/jetarm_smolvla_n25_s1000/checkpoints/020000/pretrained_model",
+  "policy_type": "smolvla",
+  "heldout_episodes": [
+    42
+  ],
+  "n_samples": 137,
+  "horizon": 10,
+  "moving_dims": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "has_nan": false,
+  "mae_arm": 0.06343504041433334,
+  "mae_gripper": 0.20939379930496216,
+  "mae_first_step": 0.03707750514149666,
+  "nmae_all": 0.14306451380252838,
+  "nmae_arm": 0.13548962771892548,
+  "nmae_gripper": 0.17336398363113403,
+  "mae_per_dim": [
+    0.027,
+    0.0579,
+    0.0848,
+    0.0841,
+    0.0,
+    0.2094
+  ]
+}
