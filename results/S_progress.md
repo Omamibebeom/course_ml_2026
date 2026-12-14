@@ -1,6 +1,6 @@
 # S 階段進度（課程專題，機器 A，訓練佇列 S2–S4）
 
-> 由 `course_ml/train_vla/s_progress.py` 依 `course_ml/outputs/s/` 的狀態產生（2026-12-15 05:42），不要手動改。
+> 由 `course_ml/train_vla/s_progress.py` 依 `course_ml/outputs/s/` 的狀態產生（2026-12-15 07:09），不要手動改。
 > 佇列：`course_ml/train_vla/s_queue.sh`（tmux session `s_queue`；S4 由 `s4_queue.sh` 接著跑）。狀態是「訓練中／評估中」但佇列沒有在跑，代表上次被中斷；重跑佇列會從那裡接著做。
 > 時間是 `date +%s` 量的牆上時間（h:mm）。
 
@@ -33,6 +33,6 @@
 | 16 | S4 | `xvla_n50_s1001` | 最後（last） | 完成 | 50.5 %（101／200） | 1:08 | 0:17 |  |
 | 17 | S4 | `xvla_n10_s1001` | 最後（last） | 完成 | 54.0 %（108／200） | 1:08 | 0:17 |  |
 | 18 | S4 | `xvla_n25_s1001` | 最後（last） | 完成 | 58.0 %（116／200） | 1:08 | 0:16 |  |
-| 19 | S4 | `xvla_n50_s1002` | 最後（last） | 等待 |  |  |  |  |
+| 19 | S4 | `xvla_n50_s1002` | 最後（last） | 完成 | 47.0 %（94／200） | 1:08 | 0:17 |  |
 | 20 | S4 | `xvla_n10_s1002` | 最後（last） | 等待 |  |  |  |  |
 | 21 | S4 | `xvla_n25_s1002` | 最後（last） | 等待 |  |  |  |  |
