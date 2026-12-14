@@ -5,6 +5,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 import metaworld
+import mujoco
 import numpy as np
 from numpy.typing import ArrayLike
 
@@ -36,6 +37,18 @@ def check_observation(observation: np.ndarray) -> None:
         raise RuntimeError(f"Expected a finite 39-D observation, got {observation!r}")
 
 
+def reset_episode(env, reset_seed, *, fresh_frame=False):
+    env.seed(reset_seed)
+    observation, _ = env.reset(seed=reset_seed)
+    if fresh_frame:
+        # Match train_vla/s5_eval_frame0_fixed.py without taking a simulator step.
+        mujoco.mj_forward(env.model, env.data)
+        env._prev_obs = env._get_curr_obs_combined_no_goal().copy()
+        observation = env._get_obs()
+    check_observation(observation)
+    return observation
+
+
 def evaluate_rollouts(
     env,
     predict_action: Callable[[np.ndarray], ArrayLike],
@@ -43,6 +56,7 @@ def evaluate_rollouts(
     n_episodes: int = 20,
     max_steps: int = 500,
     seed: int = 1000,
+    fresh_frame: bool = False,
 ) -> list[Rollout]:
     """Evaluate one policy on a new seeded reset for each episode."""
     if n_episodes < 1 or not 1 <= max_steps <= 500:
@@ -51,9 +65,7 @@ def evaluate_rollouts(
     action_space = env.action_space
     rollouts = []
     for reset_seed in range(seed, seed + n_episodes):
-        env.seed(reset_seed)
-        observation, _ = env.reset(seed=reset_seed)
-        check_observation(observation)
+        observation = reset_episode(env, reset_seed, fresh_frame=fresh_frame)
         for step in range(1, max_steps + 1):
             action = np.asarray(predict_action(observation), dtype=action_space.dtype)
             if action.shape != (4,) or not np.isfinite(action).all():

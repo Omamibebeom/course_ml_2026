@@ -31,11 +31,15 @@ class FittedPolicy:
     hit_iteration_limit: bool = False
 
 
-def fit_policy(model: str, states: np.ndarray, actions: np.ndarray, seed: int) -> FittedPolicy:
+def fit_policy(model: str, states: np.ndarray, actions: np.ndarray, seed: int,
+               *, one_hot_width: int = 0) -> FittedPolicy:
     scaler = StandardScaler().fit(states)
     mean = scaler.mean_.astype(np.float32)
     # Prevent almost-constant coordinates from amplifying floating-point noise.
     scale = np.maximum(scaler.scale_, 1e-3).astype(np.float32)
+    if one_hot_width:
+        mean[-one_hot_width:] = 0
+        scale[-one_hot_width:] = 1
     states = (states - mean) / scale
     actions = np.clip(actions, -1.0, 1.0)
     scaler_size = mean.size + scale.size

@@ -2,7 +2,21 @@
 
 作者為成員 B。2026-12-13 依組內共用清單完成 10 個任務。[實驗報告與 reach 對照](../results/B_state/REPORT.md) · [共用結果表](../results/runs.csv)
 
-## 訓練與評估
+## 12/14 新增的 S5 實驗
+
+成員 B 使用同一份分組，以 A 的 [S5 程式](../train_vla/s5_eval_frame0_fixed.py) 為準。每集 reset 後執行 `mj_forward`，重建前一幀及目前觀測，不增加模擬步數。訓練示範維持原檔。以下指令在 repo 根目錄、啟用專案環境後執行，會更新 [S5 結果](../results/B_state/S5/)。
+
+```powershell
+python -B -m baseline.positions
+python -B -m baseline.s5 --workers 8
+python -B -m baseline.s5_summary
+```
+
+- `positions` 依任務和 seed 比較 A 的物體及目標 xyz，另檢查修正後的場景位置與前一幀。結果存入 positions.csv。
+- `s5` 在每個 N、訓練 seed 下合併十任務的所有選定幀。以合併資料標準化 39 維狀態，依 [PROJECT_TASKS](dataset.py) 順序附加未標準化的 10 維 one-hot。每個設定只擬合一個 49→64→64→4 模型，逐任務評估。單任務對照維持 39 維輸入，每個任務各自標準化、擬合。兩種模型在 N=50 另做遮蔽組，訓練與每步推論皆先將狀態索引 36–38 設為 0，保留物體和手臂資訊。
+- `s5_summary` 檢查 180 列結果及 3,600 筆回合的鍵值、步數、seed 與成功數，再讀取 A 的 S5_runs.csv，輸出 summary.csv。畫圖時選取 task=all 看總體，或排除 all 看各任務。
+
+## 原始 R 階段的訓練與評估
 
 - **任務**　easy 為 reach、button-press、drawer-open、door-open，medium 為 bin-picking、hammer、box-close，hard 為 pick-place、assembly，very hard 為 shelf-place。環境名稱均以 `-v3` 結尾。
 - **資料與選集**　預設讀取 [data/splits.csv](../data/splits.csv)，並用 `data/episodes.csv` 核對 NPZ 的 task_id、episode_index 和每集幀數。每任務依 episode_index 遞增取前 10、25、50 集。訓練使用新版 `action_clipped`，已核對其數值與舊版動作裁切結果逐值一致。
