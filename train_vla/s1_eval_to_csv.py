@@ -1,7 +1,8 @@
 # S1：把一次 lerobot-eval 的 eval_info.json 轉成 course_ml/results/S1_runs.csv 的列（欄位同 runs.csv，一列 = 模型 × N × seed × 任務）
 # 用法：python course_ml/train_vla/s1_eval_to_csv.py <eval_info.json> <model> <n_demos> <train_seed> [note] [輸出檔，預設 S1_runs.csv]
 # S5 也用這支，第 6 個參數給 course_ml/results/S5_runs.csv
-# 同一組 (model, n_demos, train_seed) 已經有列時先刪掉再寫，所以重跑不會重複；date 是 eval_info.json 的修改日期
+# 同一組 (model, n_demos, train_seed, note) 已經有列時先刪掉再寫，所以重跑不會重複；date 是 eval_info.json 的修改日期
+# note 也算在內，因為 S3 同一個訓練 run 有好幾個 checkpoint，只靠 note（steps=<步數>）區分
 # 不動 runs.csv（runs.csv 由 eval_to_runs.py 寫）
 import csv
 import datetime
@@ -21,7 +22,7 @@ columns = ["model", "n_demos", "train_seed", "task", "n_success", "n_episodes", 
 rows = []
 if os.path.exists(out_path):
     for row in csv.DictReader(open(out_path)):
-        if not (row["model"] == model and row["n_demos"] == n_demos and row["train_seed"] == train_seed):
+        if not (row["model"] == model and row["n_demos"] == n_demos and row["train_seed"] == train_seed and row["note"] == note):
             rows.append(row)
 
 info = json.load(open(info_path))
