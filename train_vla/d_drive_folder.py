@@ -1,6 +1,6 @@
 # D：整理要放 Google Drive 的資料夾（用複製，不搬移原始輸出）
 # 用法：在 ~/vla-bringup 執行 source course_ml/env_mw.sh 之後，python course_ml/train_vla/d_drive_folder.py
-#   重跑會補上新的影片（已存在的不重複複製）、重寫 01_videos/index.csv；S1 的評估還沒跑完的設定會跳過
+#   重跑會補上新的影片（已存在的不重複複製）、重寫 01_videos/index.csv；S1、S5 的評估還沒跑完的設定會跳過
 # 資料夾：C:\Users\User\Desktop\Hong_Vla\course_ml_drive（使用者 2026-12-13 同意這個例外放在 /mnt/c）
 import csv
 import json
@@ -17,6 +17,9 @@ for model in ["smolvla", "act"]:
 for model in ["smolvla_nas10", "act_nas25"]:  # S1：N=50 的 checkpoint，評估時縮短每段連續執行的步數
     for seed in [1000, 1001, 1002]:
         ENTRIES.append((model, 50, seed, f"course_ml/results/eval_raw_s1/{model}_n50_s{seed}.json"))
+for model in ["smolvla_f0fix", "act_f0fix"]:  # S5：N=50 的 checkpoint，R 的原設定，評估環境修正第 0 幀
+    for seed in [1000, 1001, 1002]:
+        ENTRIES.append((model, 50, seed, f"course_ml/results/eval_raw_s5/{model}_n50_s{seed}.json"))
 
 for folder in ["01_videos", "02_figures", "03_report", "04_slides"]:
     os.makedirs(f"{DRIVE}/{folder}", exist_ok=True)
