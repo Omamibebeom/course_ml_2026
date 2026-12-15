@@ -20,6 +20,8 @@
 
 A 的其他檔案也放在根目錄：`env_mw.sh`（載入 A 的訓練環境）、`env/`（訓練環境的套件清單）、`samples/`（模擬器畫面範例）、`PROMPTS.md`（A 給 Claude Code 的各階段指示原文）、`report_draft_A.md`（期末報告 ②③ 段落與訓練設定表的草稿，數字用第 0 幀修正後的評估）。
 
+整個專題的每週進度：`weekly_progress_2026-12-15.md`（第 2 次 weekly progress 的精簡版）。
+
 ## results/ 裡 A 的檔案
 
 | 檔案 | 內容 |
