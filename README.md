@@ -33,6 +33,12 @@ A 的其他檔案也放在根目錄：`env_mw.sh`（載入 A 的訓練環境）�
 | `S0_per_episode.csv`、`S0_positions.csv`、`S0_stale_frame0.csv` | S0 的逐集表：每個任務 × 評估位置的成功次數；drawer-open 與 reach 的物體／目標座標；10 個任務第 0 幀的位置偏移 |
 | `S1_action_steps.md` | S1：同一批 N=50 checkpoint，評估時縮短每段執行的動作數（ACT 100 → 25、SmolVLA 50 → 10），和 R 逐任務、逐集比較 |
 | `S1_runs.csv`、`eval_raw_s1/` | S1 的結果表（欄位同 `runs.csv`，model 欄是 `act_nas25`、`smolvla_nas10`）與 6 份 `eval_info.json` 原檔。S1 依 A 的指示不寫進 `runs.csv`（模型和 R 相同，只改了評估設定） |
+| `S_summary.md` | S 階段總結：回答三個問題（動作頭的預訓練有沒有幫助、加長訓練有沒有改善、X-VLA 的曲線形狀和 SmolVLA 是否相同），每題附第 0 幀修正前後的數字 |
+| `S2_noexpert.md` | S2：SmolVLA 的動作頭隨機初始化（`smolvla_noexpert`），N=10、50 × 3 個 seed，和 R 比較 |
+| `S3_long_training.md` | S3：N=50、seed 1000 的 SmolVLA 練到 60,000 步、ACT 練到 147,000 步，看加長訓練有沒有改善 |
+| `S4_xvla.md` | S4：微調 X-VLA（`lerobot/xvla-base`），N=10、25、50 × 3 個 seed，含第 0 幀修正前後的結果 |
+| `S_progress.md`、`S_configs.csv` | S2–S4 佇列的進度表，以及每個設定的完整指令與訓練數字 |
+| `eval_raw_s2/`、`eval_raw_s3/`、`eval_raw_s4/` | S2、S3、S4 原本評估（第 0 幀修正前）的 `eval_info.json` 原檔。這三個階段的結果也寫進 `runs.csv`，model 欄是 `smolvla_noexpert`、`smolvla_long`、`act_long`、`xvla` |
 | `S5_frame0_fix.md` | S5：修正評估環境的第 0 幀錯誤（不改 LeRobot 套件），用 R 的原設定重評同一批 N=50 checkpoint，和 R、S1 並排比較；含 SmolVLA 重評雜訊的估計。第 11 節：S2、S3 的 12 個 checkpoint 與 R 的 SmolVLA N=10 也用修正版重評。第 12 節：R 的 18 個設定與 S4 的 X-VLA 9 個設定全部有修正後的數字，三個模型修正後的學習曲線 |
 | `S5_runs.csv`、`eval_raw_s5/`、`S5_frame0_check.csv` | S5 的結果表（欄位同 `runs.csv`；model 欄是 `act_f0fix`、`smolvla_f0fix`，第 11 節加上 `smolvla_noexpert_f0fix`、`smolvla_long_f0fix`、`act_long_f0fix`，S3 的 note 欄是 `steps=<步數>`；第 12 節加上 `xvla_f0fix`）、39 份 `eval_info.json` 原檔、修正前後的環境比較表。同樣不寫進 `runs.csv` |
 | `2026-12-06_k_smoke.md` | K 階段：模擬器、資料集、訓練、評估的煙霧測試 |
