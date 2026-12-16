@@ -1,0 +1,193 @@
+﻿model,task,videos_reviewed,success_controls,failures_reviewed,needs_review,confirmed_failures,failure_type,count,percent_confirmed
+act,hammer-v3,7,2,5,1,4,Failure to Reach,0,0.0
+act,hammer-v3,7,2,5,1,4,Grasp Failure,1,25.0
+act,hammer-v3,7,2,5,1,4,Object Dropped,3,75.0
+act,hammer-v3,7,2,5,1,4,Incorrect Direction,0,0.0
+act,hammer-v3,7,2,5,1,4,Misalignment,0,0.0
+act,hammer-v3,7,2,5,1,4,Oscillation,0,0.0
+act,hammer-v3,7,2,5,1,4,Incomplete Manipulation,0,0.0
+act,hammer-v3,7,2,5,1,4,Other / Uncertain,0,0.0
+act,shelf-place-v3,7,2,5,1,4,Failure to Reach,0,0.0
+act,shelf-place-v3,7,2,5,1,4,Grasp Failure,2,50.0
+act,shelf-place-v3,7,2,5,1,4,Object Dropped,2,50.0
+act,shelf-place-v3,7,2,5,1,4,Incorrect Direction,0,0.0
+act,shelf-place-v3,7,2,5,1,4,Misalignment,0,0.0
+act,shelf-place-v3,7,2,5,1,4,Oscillation,0,0.0
+act,shelf-place-v3,7,2,5,1,4,Incomplete Manipulation,0,0.0
+act,shelf-place-v3,7,2,5,1,4,Other / Uncertain,0,0.0
+act,bin-picking-v3,5,2,3,1,2,Failure to Reach,0,0.0
+act,bin-picking-v3,5,2,3,1,2,Grasp Failure,2,100.0
+act,bin-picking-v3,5,2,3,1,2,Object Dropped,0,0.0
+act,bin-picking-v3,5,2,3,1,2,Incorrect Direction,0,0.0
+act,bin-picking-v3,5,2,3,1,2,Misalignment,0,0.0
+act,bin-picking-v3,5,2,3,1,2,Oscillation,0,0.0
+act,bin-picking-v3,5,2,3,1,2,Incomplete Manipulation,0,0.0
+act,bin-picking-v3,5,2,3,1,2,Other / Uncertain,0,0.0
+act,door-open-v3,7,2,5,0,5,Failure to Reach,0,0.0
+act,door-open-v3,7,2,5,0,5,Grasp Failure,0,0.0
+act,door-open-v3,7,2,5,0,5,Object Dropped,0,0.0
+act,door-open-v3,7,2,5,0,5,Incorrect Direction,0,0.0
+act,door-open-v3,7,2,5,0,5,Misalignment,0,0.0
+act,door-open-v3,7,2,5,0,5,Oscillation,0,0.0
+act,door-open-v3,7,2,5,0,5,Incomplete Manipulation,5,100.0
+act,door-open-v3,7,2,5,0,5,Other / Uncertain,0,0.0
+act,assembly-v3,3,2,1,0,1,Failure to Reach,0,0.0
+act,assembly-v3,3,2,1,0,1,Grasp Failure,0,0.0
+act,assembly-v3,3,2,1,0,1,Object Dropped,0,0.0
+act,assembly-v3,3,2,1,0,1,Incorrect Direction,0,0.0
+act,assembly-v3,3,2,1,0,1,Misalignment,1,100.0
+act,assembly-v3,3,2,1,0,1,Oscillation,0,0.0
+act,assembly-v3,3,2,1,0,1,Incomplete Manipulation,0,0.0
+act,assembly-v3,3,2,1,0,1,Other / Uncertain,0,0.0
+act,all,29,10,19,3,16,Failure to Reach,0,0.0
+act,all,29,10,19,3,16,Grasp Failure,5,31.25
+act,all,29,10,19,3,16,Object Dropped,5,31.25
+act,all,29,10,19,3,16,Incorrect Direction,0,0.0
+act,all,29,10,19,3,16,Misalignment,1,6.25
+act,all,29,10,19,3,16,Oscillation,0,0.0
+act,all,29,10,19,3,16,Incomplete Manipulation,5,31.25
+act,all,29,10,19,3,16,Other / Uncertain,0,0.0
+smolvla,hammer-v3,7,2,5,2,3,Failure to Reach,0,0.0
+smolvla,hammer-v3,7,2,5,2,3,Grasp Failure,1,33.3333
+smolvla,hammer-v3,7,2,5,2,3,Object Dropped,2,66.6667
+smolvla,hammer-v3,7,2,5,2,3,Incorrect Direction,0,0.0
+smolvla,hammer-v3,7,2,5,2,3,Misalignment,0,0.0
+smolvla,hammer-v3,7,2,5,2,3,Oscillation,0,0.0
+smolvla,hammer-v3,7,2,5,2,3,Incomplete Manipulation,0,0.0
+smolvla,hammer-v3,7,2,5,2,3,Other / Uncertain,0,0.0
+smolvla,shelf-place-v3,7,2,5,1,4,Failure to Reach,0,0.0
+smolvla,shelf-place-v3,7,2,5,1,4,Grasp Failure,4,100.0
+smolvla,shelf-place-v3,7,2,5,1,4,Object Dropped,0,0.0
+smolvla,shelf-place-v3,7,2,5,1,4,Incorrect Direction,0,0.0
+smolvla,shelf-place-v3,7,2,5,1,4,Misalignment,0,0.0
+smolvla,shelf-place-v3,7,2,5,1,4,Oscillation,0,0.0
+smolvla,shelf-place-v3,7,2,5,1,4,Incomplete Manipulation,0,0.0
+smolvla,shelf-place-v3,7,2,5,1,4,Other / Uncertain,0,0.0
+smolvla,bin-picking-v3,7,2,5,0,5,Failure to Reach,0,0.0
+smolvla,bin-picking-v3,7,2,5,0,5,Grasp Failure,5,100.0
+smolvla,bin-picking-v3,7,2,5,0,5,Object Dropped,0,0.0
+smolvla,bin-picking-v3,7,2,5,0,5,Incorrect Direction,0,0.0
+smolvla,bin-picking-v3,7,2,5,0,5,Misalignment,0,0.0
+smolvla,bin-picking-v3,7,2,5,0,5,Oscillation,0,0.0
+smolvla,bin-picking-v3,7,2,5,0,5,Incomplete Manipulation,0,0.0
+smolvla,bin-picking-v3,7,2,5,0,5,Other / Uncertain,0,0.0
+smolvla,door-open-v3,5,2,3,0,3,Failure to Reach,0,0.0
+smolvla,door-open-v3,5,2,3,0,3,Grasp Failure,0,0.0
+smolvla,door-open-v3,5,2,3,0,3,Object Dropped,0,0.0
+smolvla,door-open-v3,5,2,3,0,3,Incorrect Direction,0,0.0
+smolvla,door-open-v3,5,2,3,0,3,Misalignment,0,0.0
+smolvla,door-open-v3,5,2,3,0,3,Oscillation,0,0.0
+smolvla,door-open-v3,5,2,3,0,3,Incomplete Manipulation,3,100.0
+smolvla,door-open-v3,5,2,3,0,3,Other / Uncertain,0,0.0
+smolvla,assembly-v3,7,2,5,1,4,Failure to Reach,0,0.0
+smolvla,assembly-v3,7,2,5,1,4,Grasp Failure,0,0.0
+smolvla,assembly-v3,7,2,5,1,4,Object Dropped,0,0.0
+smolvla,assembly-v3,7,2,5,1,4,Incorrect Direction,0,0.0
+smolvla,assembly-v3,7,2,5,1,4,Misalignment,4,100.0
+smolvla,assembly-v3,7,2,5,1,4,Oscillation,0,0.0
+smolvla,assembly-v3,7,2,5,1,4,Incomplete Manipulation,0,0.0
+smolvla,assembly-v3,7,2,5,1,4,Other / Uncertain,0,0.0
+smolvla,all,33,10,23,4,19,Failure to Reach,0,0.0
+smolvla,all,33,10,23,4,19,Grasp Failure,10,52.6316
+smolvla,all,33,10,23,4,19,Object Dropped,2,10.5263
+smolvla,all,33,10,23,4,19,Incorrect Direction,0,0.0
+smolvla,all,33,10,23,4,19,Misalignment,4,21.0526
+smolvla,all,33,10,23,4,19,Oscillation,0,0.0
+smolvla,all,33,10,23,4,19,Incomplete Manipulation,3,15.7895
+smolvla,all,33,10,23,4,19,Other / Uncertain,0,0.0
+xvla,hammer-v3,0,0,0,0,0,Failure to Reach,0,
+xvla,hammer-v3,0,0,0,0,0,Grasp Failure,0,
+xvla,hammer-v3,0,0,0,0,0,Object Dropped,0,
+xvla,hammer-v3,0,0,0,0,0,Incorrect Direction,0,
+xvla,hammer-v3,0,0,0,0,0,Misalignment,0,
+xvla,hammer-v3,0,0,0,0,0,Oscillation,0,
+xvla,hammer-v3,0,0,0,0,0,Incomplete Manipulation,0,
+xvla,hammer-v3,0,0,0,0,0,Other / Uncertain,0,
+xvla,shelf-place-v3,0,0,0,0,0,Failure to Reach,0,
+xvla,shelf-place-v3,0,0,0,0,0,Grasp Failure,0,
+xvla,shelf-place-v3,0,0,0,0,0,Object Dropped,0,
+xvla,shelf-place-v3,0,0,0,0,0,Incorrect Direction,0,
+xvla,shelf-place-v3,0,0,0,0,0,Misalignment,0,
+xvla,shelf-place-v3,0,0,0,0,0,Oscillation,0,
+xvla,shelf-place-v3,0,0,0,0,0,Incomplete Manipulation,0,
+xvla,shelf-place-v3,0,0,0,0,0,Other / Uncertain,0,
+xvla,bin-picking-v3,0,0,0,0,0,Failure to Reach,0,
+xvla,bin-picking-v3,0,0,0,0,0,Grasp Failure,0,
+xvla,bin-picking-v3,0,0,0,0,0,Object Dropped,0,
+xvla,bin-picking-v3,0,0,0,0,0,Incorrect Direction,0,
+xvla,bin-picking-v3,0,0,0,0,0,Misalignment,0,
+xvla,bin-picking-v3,0,0,0,0,0,Oscillation,0,
+xvla,bin-picking-v3,0,0,0,0,0,Incomplete Manipulation,0,
+xvla,bin-picking-v3,0,0,0,0,0,Other / Uncertain,0,
+xvla,door-open-v3,0,0,0,0,0,Failure to Reach,0,
+xvla,door-open-v3,0,0,0,0,0,Grasp Failure,0,
+xvla,door-open-v3,0,0,0,0,0,Object Dropped,0,
+xvla,door-open-v3,0,0,0,0,0,Incorrect Direction,0,
+xvla,door-open-v3,0,0,0,0,0,Misalignment,0,
+xvla,door-open-v3,0,0,0,0,0,Oscillation,0,
+xvla,door-open-v3,0,0,0,0,0,Incomplete Manipulation,0,
+xvla,door-open-v3,0,0,0,0,0,Other / Uncertain,0,
+xvla,assembly-v3,0,0,0,0,0,Failure to Reach,0,
+xvla,assembly-v3,0,0,0,0,0,Grasp Failure,0,
+xvla,assembly-v3,0,0,0,0,0,Object Dropped,0,
+xvla,assembly-v3,0,0,0,0,0,Incorrect Direction,0,
+xvla,assembly-v3,0,0,0,0,0,Misalignment,0,
+xvla,assembly-v3,0,0,0,0,0,Oscillation,0,
+xvla,assembly-v3,0,0,0,0,0,Incomplete Manipulation,0,
+xvla,assembly-v3,0,0,0,0,0,Other / Uncertain,0,
+xvla,all,0,0,0,0,0,Failure to Reach,0,
+xvla,all,0,0,0,0,0,Grasp Failure,0,
+xvla,all,0,0,0,0,0,Object Dropped,0,
+xvla,all,0,0,0,0,0,Incorrect Direction,0,
+xvla,all,0,0,0,0,0,Misalignment,0,
+xvla,all,0,0,0,0,0,Oscillation,0,
+xvla,all,0,0,0,0,0,Incomplete Manipulation,0,
+xvla,all,0,0,0,0,0,Other / Uncertain,0,
+all,hammer-v3,14,4,10,3,7,Failure to Reach,0,0.0
+all,hammer-v3,14,4,10,3,7,Grasp Failure,2,28.5714
+all,hammer-v3,14,4,10,3,7,Object Dropped,5,71.4286
+all,hammer-v3,14,4,10,3,7,Incorrect Direction,0,0.0
+all,hammer-v3,14,4,10,3,7,Misalignment,0,0.0
+all,hammer-v3,14,4,10,3,7,Oscillation,0,0.0
+all,hammer-v3,14,4,10,3,7,Incomplete Manipulation,0,0.0
+all,hammer-v3,14,4,10,3,7,Other / Uncertain,0,0.0
+all,shelf-place-v3,14,4,10,2,8,Failure to Reach,0,0.0
+all,shelf-place-v3,14,4,10,2,8,Grasp Failure,6,75.0
+all,shelf-place-v3,14,4,10,2,8,Object Dropped,2,25.0
+all,shelf-place-v3,14,4,10,2,8,Incorrect Direction,0,0.0
+all,shelf-place-v3,14,4,10,2,8,Misalignment,0,0.0
+all,shelf-place-v3,14,4,10,2,8,Oscillation,0,0.0
+all,shelf-place-v3,14,4,10,2,8,Incomplete Manipulation,0,0.0
+all,shelf-place-v3,14,4,10,2,8,Other / Uncertain,0,0.0
+all,bin-picking-v3,12,4,8,1,7,Failure to Reach,0,0.0
+all,bin-picking-v3,12,4,8,1,7,Grasp Failure,7,100.0
+all,bin-picking-v3,12,4,8,1,7,Object Dropped,0,0.0
+all,bin-picking-v3,12,4,8,1,7,Incorrect Direction,0,0.0
+all,bin-picking-v3,12,4,8,1,7,Misalignment,0,0.0
+all,bin-picking-v3,12,4,8,1,7,Oscillation,0,0.0
+all,bin-picking-v3,12,4,8,1,7,Incomplete Manipulation,0,0.0
+all,bin-picking-v3,12,4,8,1,7,Other / Uncertain,0,0.0
+all,door-open-v3,12,4,8,0,8,Failure to Reach,0,0.0
+all,door-open-v3,12,4,8,0,8,Grasp Failure,0,0.0
+all,door-open-v3,12,4,8,0,8,Object Dropped,0,0.0
+all,door-open-v3,12,4,8,0,8,Incorrect Direction,0,0.0
+all,door-open-v3,12,4,8,0,8,Misalignment,0,0.0
+all,door-open-v3,12,4,8,0,8,Oscillation,0,0.0
+all,door-open-v3,12,4,8,0,8,Incomplete Manipulation,8,100.0
+all,door-open-v3,12,4,8,0,8,Other / Uncertain,0,0.0
+all,assembly-v3,10,4,6,1,5,Failure to Reach,0,0.0
+all,assembly-v3,10,4,6,1,5,Grasp Failure,0,0.0
+all,assembly-v3,10,4,6,1,5,Object Dropped,0,0.0
+all,assembly-v3,10,4,6,1,5,Incorrect Direction,0,0.0
+all,assembly-v3,10,4,6,1,5,Misalignment,5,100.0
+all,assembly-v3,10,4,6,1,5,Oscillation,0,0.0
+all,assembly-v3,10,4,6,1,5,Incomplete Manipulation,0,0.0
+all,assembly-v3,10,4,6,1,5,Other / Uncertain,0,0.0
+all,all,62,20,42,7,35,Failure to Reach,0,0.0
+all,all,62,20,42,7,35,Grasp Failure,15,42.8571
+all,all,62,20,42,7,35,Object Dropped,7,20.0
+all,all,62,20,42,7,35,Incorrect Direction,0,0.0
+all,all,62,20,42,7,35,Misalignment,5,14.2857
+all,all,62,20,42,7,35,Oscillation,0,0.0
+all,all,62,20,42,7,35,Incomplete Manipulation,8,22.8571
+all,all,62,20,42,7,35,Other / Uncertain,0,0.0

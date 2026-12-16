@@ -1,0 +1,4 @@
+left,right,n_demos,delta_pp,boot_lo,boot_hi
+mlp_multi_f0fix,mlp_multi_noxyz_f0fix,50,11.16666667,8.16666667,14.16666667
+mlp_single_f0fix,mlp_single_noxyz_f0fix,50,16.66666667,13.50000000,19.66666667
+mlp_multi_f0fix,mlp_single_f0fix,50,0.83333333,-2.50000000,4.16666667
