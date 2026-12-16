@@ -28,7 +28,7 @@ MODEL_FIELDS = (
 )
 
 
-def run_task(task, train_data, train_seeds, eval_seed, protocol, date):
+def run_task(task, train_data, train_seeds, eval_seed, protocol, date, fresh_frame=False):
     results = []
     details = []
     sizes = []
@@ -42,11 +42,17 @@ def run_task(task, train_data, train_seeds, eval_seed, protocol, date):
                     fit_started = perf_counter()
                     policy = fit_policy(model, states, actions, seed)
                     fit_seconds = round(perf_counter() - fit_started, 4)
-                    rollouts = evaluate_rollouts(env, policy.predict, seed=eval_seed)
-                    key = dict(model=model, n_demos=count, train_seed=seed, task=task)
+                    rollouts = evaluate_rollouts(env, policy.predict, seed=eval_seed,
+                                                 fresh_frame=fresh_frame)
+                    name = model
+                    if fresh_frame:
+                        name = ("mlp_single" if model == "mlp" else model) + "_f0fix"
+                    key = dict(model=name, n_demos=count, train_seed=seed, task=task)
                     success_count = sum(rollout.success for rollout in rollouts)
                     note = f"{protocol}, eval_seed={eval_seed}..{eval_seed + 19}, clip=[-1,1]"
                     note += ", state_zscore=per_task_selected_N"
+                    if fresh_frame:
+                        note += ", frame0_fixed"
                     if model in ("knn", "ridge"):
                         note += ", deterministic"
                     results.append(dict(
@@ -97,6 +103,7 @@ def save_results(out: Path, completed: dict) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--fresh-frame", action="store_true", help="Apply S5 frame-0 reset fix")
     parser.add_argument("--data-dir", type=Path, default=Path("data"))
     parser.add_argument("--output-dir", type=Path, default=Path("results/B_repeat"))
     parser.add_argument("--tasks", nargs="+", help="Task names to run; defaults to all tasks in manifest")
@@ -159,12 +166,14 @@ def main() -> None:
     ) as pool:
         if pool is None:
             for task in tasks:
-                completed[task] = run_task(task, train_data[task], seeds, args.eval_seed, protocol, date)
+                completed[task] = run_task(task, train_data[task], seeds, args.eval_seed,
+                                           protocol, date, args.fresh_frame)
                 save_results(out, completed)
                 print(f"{task}: {len(completed[task][0])} runs completed", flush=True)
         else:
             jobs = {
-                pool.submit(run_task, task, train_data[task], seeds, args.eval_seed, protocol, date): task
+                pool.submit(run_task, task, train_data[task], seeds, args.eval_seed,
+                            protocol, date, args.fresh_frame): task
                 for task in tasks
             }
             for future in as_completed(jobs):
