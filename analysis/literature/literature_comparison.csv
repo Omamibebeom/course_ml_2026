@@ -1,0 +1,59 @@
+﻿model,benchmark,initialization_or_training,split,reported_score_pct,data_scope,source
+ACT,simulation scripted,task demonstrations,CubeTransfer,86,50/task,ACT_2023.pdf p.8 Table I
+ACT,simulation scripted,task demonstrations,Insertion,32,50/task,ACT_2023.pdf p.8 Table I
+ACT,simulation human,task demonstrations,CubeTransfer,50,50/task,ACT_2023.pdf p.8 Table I
+ACT,simulation human,task demonstrations,Insertion,20,50/task,ACT_2023.pdf p.8 Table I
+ACT,ALOHA,task demonstrations,SlideZiploc,88,50/task except ThreadVelcro 100,ACT_2023.pdf p.8 Table I
+ACT,ALOHA,task demonstrations,SlotBattery,96,50/task except ThreadVelcro 100,ACT_2023.pdf p.8 Table I
+ACT,ALOHA,task demonstrations,OpenCup,84,50/task except ThreadVelcro 100,ACT_2023.pdf p.8 Table II
+ACT,ALOHA,task demonstrations,ThreadVelcro,20,50/task except ThreadVelcro 100,ACT_2023.pdf p.8 Table II
+ACT,ALOHA,task demonstrations,PrepTape,64,50/task except ThreadVelcro 100,ACT_2023.pdf p.8 Table II
+ACT,ALOHA,task demonstrations,PutOnShoe,92,50/task except ThreadVelcro 100,ACT_2023.pdf p.8 Table II
+SmolVLA 0.24B,Meta-World,VLM only,Easy,86.43,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,Meta-World,VLM only,Medium,46.36,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,Meta-World,VLM only,Hard,35,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,Meta-World,VLM only,VeryHard,60,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,Meta-World,VLM only,Avg,56.95,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,LIBERO,VLM only,Spatial,87,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,LIBERO,VLM only,Object,93,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,LIBERO,VLM only,Goal,88,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,LIBERO,VLM only,Long,63,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.24B,LIBERO,VLM only,Avg,82.75,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,Meta-World,VLM only,Easy,82.5,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,Meta-World,VLM only,Medium,41.8,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,Meta-World,VLM only,Hard,45,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,Meta-World,VLM only,VeryHard,60,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,Meta-World,VLM only,Avg,57.3,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,LIBERO,VLM only,Spatial,90,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,LIBERO,VLM only,Object,96,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,LIBERO,VLM only,Goal,92,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,LIBERO,VLM only,Long,71,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,LIBERO,VLM only,Avg,87.3,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,Meta-World,VLM only,Easy,87.14,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,Meta-World,VLM only,Medium,51.82,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,Meta-World,VLM only,Hard,70,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,Meta-World,VLM only,VeryHard,64,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,Meta-World,VLM only,Avg,68.24,2500 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,LIBERO,VLM only,Spatial,93,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,LIBERO,VLM only,Object,94,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,LIBERO,VLM only,Goal,91,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,LIBERO,VLM only,Long,77,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 2.25B,LIBERO,VLM only,Avg,88.75,1693 total,SmolVLA_2025.pdf pp.8 and 11 Table 2
+SmolVLA 0.45B,SO100 multitask partial credit,VLM only,PickPlace,80,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+SmolVLA 0.45B,SO100 multitask partial credit,VLM only,Stacking,40,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+SmolVLA 0.45B,SO100 multitask partial credit,VLM only,Sorting,35,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+SmolVLA 0.45B,SO100 multitask partial credit,VLM only,Avg,51.7,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+SmolVLA 0.45B,SO100 multitask partial credit,VLM + robotics,PickPlace,75,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+SmolVLA 0.45B,SO100 multitask partial credit,VLM + robotics,Stacking,90,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+SmolVLA 0.45B,SO100 multitask partial credit,VLM + robotics,Sorting,70,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+SmolVLA 0.45B,SO100 multitask partial credit,VLM + robotics,Avg,78.3,50/task,SmolVLA_2025.pdf pp.8 and 12 Table 5
+X-VLA 0.9B,LIBERO,VLM + robotics,Spatial,98.2,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,LIBERO,VLM + robotics,Object,98.6,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,LIBERO,VLM + robotics,Goal,97.8,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,LIBERO,VLM + robotics,Long,97.6,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,LIBERO,VLM + robotics,Avg,98.1,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,Simpler,VLM + robotics,VM,80.4,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,Simpler,VLM + robotics,VA,75.7,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,Simpler,VLM + robotics,WidowX,95.8,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,RoboTwin-2.0,VLM + robotics,Easy,70,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
+X-VLA 0.9B,RoboTwin-2.0,VLM + robotics,Hard,39,290K pretraining only,X-VLA_2025.pdf pp.8-9 Table 2
